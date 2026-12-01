@@ -594,9 +594,13 @@
 /* ── EXPERIENCE / TIMELINE ──────────────────────────────────────────────── */
 
 .timeline {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0;
+  --tl-start: 0px;
+  --tl-len: 0px;
+  --tl-fill: 0px;
 }
 
 .timeline-entry {
@@ -613,6 +617,8 @@
 }
 
 .timeline-dot {
+  position: relative;
+  z-index: 1;
   width: 14px;
   height: 14px;
   border-radius: 50%;
@@ -622,13 +628,85 @@
   flex-shrink: 0;
 }
 
-.timeline-line {
+/* The line behind the dots. The grey track is always there, and the coloured fill grows as you scroll. */
+.timeline-track {
+  position: absolute;
+  left: 6px;
+  top: var(--tl-start);
   width: 2px;
-  flex: 1;
-  background: linear-gradient(to bottom, var(--color-primary) 0%, var(--color-gray-200) 100%);
-  margin-top: 6px;
-  margin-bottom: 0;
-  min-height: 2.5rem;
+  height: var(--tl-len);
+  border-radius: 2px;
+  background: var(--color-gray-200);
+}
+
+.timeline-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--tl-fill);
+  border-radius: 2px;
+  background: linear-gradient(to bottom, var(--color-primary), var(--color-secondary));
+  will-change: height;
+}
+
+/* Before the script runs (and with scripts off) the track is a plain line, like before. */
+.timeline:not(.tl-ready) .timeline-track { background: linear-gradient(to bottom, var(--color-primary), var(--color-gray-200)); }
+.timeline:not(.tl-ready) .timeline-fill { display: none; }
+
+/* A glowing head that travels down the line with the scroll. */
+.timeline.tl-ready:not(.tl-static) .timeline-fill::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--color-secondary);
+  box-shadow: 0 0 0 4px hsl(333deg 100% 45% / 0.18), 0 0 14px 2px hsl(333deg 100% 45% / 0.55);
+}
+
+.timeline.tl-ready .timeline-dot {
+  background-color: var(--color-background);
+  box-shadow: 0 0 0 2px var(--color-gray-300, var(--color-gray-200));
+  transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.timeline.tl-ready .timeline-entry.is-active .timeline-dot {
+  background-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary), 0 0 0 8px hsl(240deg 95% 62% / 0.16);
+  transform: scale(1.12);
+}
+
+.timeline.tl-ready .timeline-content {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.timeline.tl-ready .timeline-entry.is-visible .timeline-content {
+  opacity: 1;
+  transform: none;
+}
+
+.timeline.tl-ready .timeline-highlight {
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.215, 0.61, 0.355, 1);
+  transition-delay: calc(var(--i, 0) * 90ms + 250ms);
+}
+
+.timeline.tl-ready .timeline-entry.is-visible .timeline-highlight {
+  opacity: 1;
+  transform: none;
+}
+
+.timeline.tl-static .timeline-content,
+.timeline.tl-static .timeline-highlight,
+.timeline.tl-static .timeline-dot {
+  transition: none;
 }
 
 .timeline-content {

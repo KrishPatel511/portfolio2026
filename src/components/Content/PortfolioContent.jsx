@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ExperienceTimeline } from './ExperienceTimeline';
 import {
   FiExternalLink,
   FiGithub,
@@ -477,39 +478,7 @@ export const PortfolioContent = ({ page = 'projects' }) => {
               <span className="section-kicker">WORK EXPERIENCE</span>
             </header>
 
-            <div className="timeline">
-              {EXPERIENCE.map((exp, idx) => (
-                <article key={exp.id} className="timeline-entry">
-                  <div className="timeline-indicator">
-                    <div className="timeline-dot" />
-                    {idx < EXPERIENCE.length - 1 && <div className="timeline-line" />}
-                  </div>
-                  <div className="timeline-content">
-                    <div className="timeline-header">
-                      <div>
-                        <h2 className="timeline-role">{exp.role}</h2>
-                        <p className="timeline-company">{exp.company} · {exp.location}</p>
-                      </div>
-                      <div className="timeline-meta">
-                        <span className="timeline-period">{exp.period}</span>
-                        <span className={`timeline-type ${exp.type === 'Internship' ? 'internship' : 'fulltime'}`}>
-                          {exp.type}
-                        </span>
-                      </div>
-                    </div>
-                    <p className="timeline-desc">{exp.desc}</p>
-                    <ul className="timeline-highlights">
-                      {exp.highlights.map((h, i) => (
-                        <li key={i} className="timeline-highlight">
-                          <FiArrowRight size={12} className="highlight-arrow" />
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              ))}
-            </div>
+            <ExperienceTimeline items={EXPERIENCE} />
           </section>
         )}
 

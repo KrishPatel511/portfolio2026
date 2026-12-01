@@ -108,10 +108,10 @@ export const ROUTES = {
   '/projects/auralyx': {
     title: 'Auralyx Clinic Website Case Study | Krish Patel',
     description:
-      'A luxury skin, hair and longevity clinic website built with Next.js 16, TypeScript and a headless WordPress blog, with 20 pages and secure enquiry forms.',
+      'A luxury skin, hair and longevity clinic website for Ahmedabad, built with Next.js 16 and TypeScript: 22 routes, a 19-product shop, a before-and-after slider, a blog, validated forms and structured data.',
     priority: 0.8,
     schema: [
-      work('Auralyx Clinic Website', '/projects/auralyx', 'A 20-page Next.js clinic website with a headless WordPress blog and secure forms.'),
+      work('Auralyx Clinic Website', '/projects/auralyx', 'A 22-route Next.js clinic website with a shop, a before-and-after slider, a blog, validated forms and structured data.'),
       crumbs([['Home', '/'], ['Projects', '/projects'], ['Auralyx', '/projects/auralyx']]),
     ],
   },

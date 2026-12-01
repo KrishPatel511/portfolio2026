@@ -97,6 +97,9 @@ a.pg-channel:hover { transform: translateY(-2px); border-color: var(--color-prim
 
 /* ── Rich case study sections ───────────────────────────────────────────── */
 .pg-media--single { grid-template-columns: 1fr; }
+.pg-gallery img { aspect-ratio: 16 / 10; }
+.pg-gallery img:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 40rem) { .pg-gallery { grid-template-columns: 1fr; } }
 .pg-media--single img { aspect-ratio: auto; }
 .pg-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: .75rem; margin-bottom: 1.5rem; }
 .pg-stats div { padding: 1rem; border-radius: 14px; text-align: center; background: var(--color-cloud-100); border: 1px solid var(--color-gray-200, #8883); }

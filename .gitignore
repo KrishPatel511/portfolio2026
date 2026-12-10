@@ -32,3 +32,6 @@ dist-ssr
 
 # Original (uncompressed) media kept locally only
 source-media/
+
+# Local logo drafts (not for the public site)
+logo-options/

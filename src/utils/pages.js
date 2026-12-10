@@ -19,6 +19,7 @@ export const PATH_TO_PAGE = {
   '/': 'about',
   '/projects': 'projects',
   '/projects/gmdc': 'gmdc',
+  '/projects/cviance': 'cviance',
   '/projects/reposentry': 'reposentry',
   '/projects/auralyx': 'waldor',
   '/projects/emberleaf': 'emberleaf',
@@ -34,7 +35,7 @@ export const isKnownPath = (path) => path in PATH_TO_PAGE;
 
 export const getPage = (path) => PATH_TO_PAGE[path] ?? 'notfound';
 
-const CASE_STUDY_PAGES = ['gmdc', 'reposentry', 'waldor', 'emberleaf', 'portfolio'];
+const CASE_STUDY_PAGES = ['gmdc', 'cviance', 'reposentry', 'waldor', 'emberleaf', 'portfolio'];
 
 /* Case studies that share the ProjectCaseStudy template (GMDC has its own page). */
 export const isCaseStudyPage = (page) => page !== 'gmdc' && CASE_STUDY_PAGES.includes(page);

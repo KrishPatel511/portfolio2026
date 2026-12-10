@@ -6,6 +6,7 @@ import { POSTS, postPath } from '../../blog/meta';
 
 const SAMPLE_POSTS = [
   { title: 'GMDC Mining Dispatch System', category: 'Project', href: '/projects/gmdc', desc: 'Sole developer of a 9-checkpoint government truck dispatch system with RFID, weighbridge and camera integration.' },
+  { title: 'Cviance Recruitment Platform', category: 'Project', href: '/projects/cviance', desc: 'Recruitment platform with a job application automation service and five user roles. I built the Team Leader role. Live demo available.' },
   { title: 'RepoSentry AI Coding Agent', category: 'Project', href: '/projects/reposentry', desc: 'Agentic AI that connects Gemini and GitHub APIs to read, analyze, fix, commit and raise pull requests.' },
   { title: 'Auralyx Clinic Website', category: 'Project', href: '/projects/auralyx', desc: 'Next.js 16 clinic website with 22 routes, a shop, a before-and-after slider, a blog, validated forms and strong SEO.' },
   { title: 'EMBERLEAF Platformer Game', category: 'Project', href: '/projects/emberleaf', desc: 'A browser 8-bit platformer with 10 heroes, 4 worlds and 16 stages, built with React, TypeScript and Phaser.' },

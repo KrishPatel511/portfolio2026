@@ -54,6 +54,7 @@ const LEGACY_HASHES = {
   skills: '/skills',
   contact: '/contact',
   gmdc: '/projects/gmdc',
+  cviance: '/projects/cviance',
   reposentry: '/projects/reposentry',
   waldor: '/projects/auralyx',
   emberleaf: '/projects/emberleaf',

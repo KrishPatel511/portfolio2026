@@ -15,6 +15,7 @@ import {
   FiGitBranch,
   FiHeart,
   FiPlay,
+  FiUsers,
   FiGrid,
   FiLayout,
   FiTerminal,
@@ -40,6 +41,7 @@ const GROUPS = [
     items: [
       { label: 'All Projects', href: '/projects', Icon: FiGrid },
       { label: 'GMDC Mining', href: '/projects/gmdc', Icon: FiTruck },
+      { label: 'Cviance Platform', href: '/projects/cviance', Icon: FiUsers },
       { label: 'RepoSentry AI', href: '/projects/reposentry', Icon: FiGitBranch },
       { label: 'Auralyx', href: '/projects/auralyx', Icon: FiHeart },
       { label: 'EMBERLEAF Game', href: '/projects/emberleaf', Icon: FiPlay },

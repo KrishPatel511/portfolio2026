@@ -81,7 +81,7 @@ export const ROUTES = {
   '/projects': {
     title: 'Projects | Krish Patel, Full Stack Developer',
     description:
-      'Projects by Krish Patel: a government truck dispatch system for GMDC Mining, RepoSentry (an AI GitHub coding agent), the Auralyx clinic website, EMBERLEAF (a browser platformer game) and this interactive portfolio.',
+      'Projects by Krish Patel: a government truck dispatch system for GMDC Mining, the Cviance recruitment platform, RepoSentry (an AI GitHub coding agent), the Auralyx clinic website, EMBERLEAF (a browser platformer game) and this interactive portfolio.',
     priority: 0.9,
     schema: [crumbs([['Home', '/'], ['Projects', '/projects']])],
   },
@@ -93,6 +93,16 @@ export const ROUTES = {
     schema: [
       work('GMDC Mining Dispatch', '/projects/gmdc', 'A government vehicle checkpoint automation platform with RFID, weighbridges and national API integrations.'),
       crumbs([['Home', '/'], ['Projects', '/projects'], ['GMDC Mining Dispatch', '/projects/gmdc']]),
+    ],
+  },
+  '/projects/cviance': {
+    title: 'Cviance Recruitment Platform Case Study | Krish Patel',
+    description:
+      'Cviance case study: a recruitment platform with five kinds of users and an automation service that applies to jobs. Krish Patel explains each role, the automation and the Team Leader role he built.',
+    priority: 0.8,
+    schema: [
+      work('Cviance Recruitment Platform', '/projects/cviance', 'A five-role recruitment operations platform built with NestJS, Next.js, PostgreSQL and a Python automation service, including a Team Leader role with server-enforced scope.'),
+      crumbs([['Home', '/'], ['Projects', '/projects'], ['Cviance', '/projects/cviance']]),
     ],
   },
   '/projects/reposentry': {

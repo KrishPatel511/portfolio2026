@@ -25,6 +25,7 @@ const PAGE_SOURCE = {
   about: 'src/components/About/AboutPage.jsx',
   contact: 'src/components/Pages/ContactPage.jsx',
   gmdc: 'src/components/Pages/GmdcCaseStudy.jsx',
+  cviance: 'src/components/Pages/CaseStudyRoute.jsx',
   reposentry: 'src/components/Pages/CaseStudyRoute.jsx',
   waldor: 'src/components/Pages/CaseStudyRoute.jsx',
   emberleaf: 'src/components/Pages/CaseStudyRoute.jsx',

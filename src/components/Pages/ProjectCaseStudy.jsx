@@ -196,6 +196,153 @@ export const CASE_STUDIES = {
     live: 'https://auralyxskin.vercel.app/',
     github: 'https://github.com/KrishPatel511/Auralyx',
   },
+  cviance: {
+    title: 'Cviance',
+    texture: 'water',
+    sub: 'A recruitment platform that keeps every candidate, resume and application in one place, and uses an automation service to apply to jobs for them. Each person who uses it, from Admin to Candidate, sees only what they should.',
+    facts: [
+      ['Role', 'Full-stack developer'],
+      ['Type', 'Company product, private code'],
+      ['Status', 'Live demo · in active development'],
+      ['Stack', 'NestJS 11 · Next.js 16 · React 19 · PostgreSQL 16 · Python · Playwright'],
+    ],
+    stats: [
+      ['5', 'Kinds of users'],
+      ['18', 'Job portals'],
+      ['67', 'API routes'],
+      ['51', 'Automated access checks'],
+    ],
+    image: '/projects/cviance.svg',
+    imageAlt: 'Cviance architecture: five roles from Admin to Candidate, with the Team Leader highlighted as the new role, and the web app, API, automation service and PostgreSQL database behind them',
+    overview: 'A recruitment company helps job seekers, called candidates, find work. For every candidate, a recruiter repeats the same chores again and again: keep the resume, search several job websites, fill in long application forms, type the same answers to the same screening questions, and keep track of what happened. Cviance does that work in one place. The recruiter adds a candidate once. Cviance reads the resume, remembers the candidate\'s standard answers, and an automation service applies to matching jobs on the candidate\'s behalf, while the recruiter stays in control. Managers and team leaders watch how their people are doing, and candidates can follow their own progress.',
+    challenge: 'Cviance has to be simple for five very different people, and safe for all of them. A recruiter wants to work fast on their own candidates, a Team Leader wants to see only their own team, a Manager wants to organise the company, an Admin wants the big picture, and a candidate should see only their own story. On top of that, the automation has to cope with job websites that all ask different questions, and nobody must ever see data that is not theirs.',
+    pipeline: [
+      ['A Manager sets up the team', 'The Manager adds a Team Leader and puts recruiters into that Team Leader\'s team. A recruiter can be in only one team.'],
+      ['A candidate is added', 'The Team Leader (or a recruiter) uploads the candidate\'s PDF resume. Cviance reads it and fills in the profile, and the user checks it and connects the candidate\'s mailbox.'],
+      ['The candidate is assigned', 'A new candidate waits in the Team Leader\'s own pool. The Team Leader chooses a recruiter and how many candidates to send, checks a preview and confirms.'],
+      ['The recruiter finishes the setup', 'A checklist guides them: profile, mailbox, job preferences, standard answers and job portal accounts.'],
+      ['The automation applies to jobs', 'It searches the job portals with the candidate\'s preferences, opens the jobs and fills in and submits the applications.'],
+      ['A question it cannot answer', 'The question is saved and the application waits. The recruiter answers once, the answer is remembered, and the application is tried again.'],
+      ['The candidate follows along', 'The recruiter invites the candidate by email. The candidate sets a password and sees their own applications and progress.'],
+      ['Everyone sees their numbers', 'A Team Leader sees the team, a Manager and an Admin see the whole company. Each number is calculated on the server.'],
+    ],
+    sections: [
+      {
+        title: 'Who uses Cviance and what each person does',
+        intro: 'There is one web app, but five different views of it. After signing in, each person lands on their own home page, and if they open a page that belongs to someone else they are sent straight back.',
+        rows: [
+          ['Admin: the person who needs the big picture', [
+            ['Does', 'Opens the company dashboard: how many candidates are Active, Placed, On Hold or Backed out, how many applications were submitted (short Easy Apply forms and long employer forms), the daily average, applications by job portal, and a table of how each recruiter is performing, with filters.'],
+            ['Sees', 'Numbers for the whole company, and the list of recruiters.'],
+            ['Cannot', 'Add users, change anything or open a candidate. It is read only on purpose.'],
+          ]],
+          ['Manager: the person who organises the people', [
+            ['Does', 'Adds and disables users, changes roles, creates Team Leaders and puts recruiters into their teams. Moves candidates from one recruiter to another with a full history and a 7 day undo. Reads the activity log.'],
+            ['Sees', 'The company dashboard and every team.'],
+            ['Cannot', 'Work inside a candidate\'s profile. That stays with the recruiter who owns the candidate.'],
+          ]],
+          ['Team Leader: the person who leads a small team (the role I built)', [
+            ['Does', 'Adds new candidates with a resume. These wait in the Team Leader\'s own pool. Then assigns them to recruiters of the team, choosing who gets which candidates and how many, and moves candidates between recruiters when needed. Watches the team dashboard.'],
+            ['Sees', 'Only their own recruiters and those recruiters\' candidates. A team with nobody in it shows zeros, never the company.'],
+            ['Cannot', 'See another team, add users, or open a candidate\'s profile or automation.'],
+          ]],
+          ['Recruiter: the person who does the daily work', [
+            ['Does', 'Works on own candidates. Each candidate has tabs for the profile, job preferences, connected job portals, email, applications, questions waiting for an answer, standard answers and an activity log. Starts and stops the automation, answers waiting questions and invites the candidate to the portal.'],
+            ['Sees', 'Only the candidates they own, and their own dashboard.'],
+            ['Cannot', 'See other recruiters\' candidates or manage users.'],
+          ]],
+          ['Candidate: the job seeker', [
+            ['Does', 'Accepts the emailed invite (valid for 7 days), sets a password and opens "My progress".'],
+            ['Sees', 'Their own profile, applications and progress.'],
+            ['Cannot', 'Change anything or open any other page. It is read only.'],
+          ]],
+        ],
+      },
+      {
+        title: 'The automation service, explained simply',
+        intro: 'Behind the web app runs a separate Python service. Think of it as a tireless assistant that works through a candidate\'s job website accounts, one worker per account, and reports back to Cviance. It covers 18 job portals, including LinkedIn, Dice, Indeed, Monster, ZipRecruiter and CareerBuilder.',
+        steps: [
+          ['It reads the resume', 'A PDF resume is turned into a structured profile: contact details, skills and experience. The recruiter only has to check it.'],
+          ['It follows the job preferences', 'The recruiter sets job titles, locations, remote, hybrid or on-site, job type, experience level, how recent the posting is, Easy Apply only, and the maximum number of applications. Each portal search is built from these.'],
+          ['It signs in and applies', 'A worker signs in to the portal, searches, opens each job, fills in the form and submits. When a portal sends a one-time code by email, it reads it from the candidate\'s connected mailbox.'],
+          ['It answers common questions by itself', 'Each candidate has standard answers for the questions every form asks: phone and country code, LinkedIn link, current city, work authorisation, visa sponsorship, willingness to relocate, remote work, notice period, salary expectations and the optional diversity questions. A question is matched to an answer by its wording.'],
+          ['It asks a human when it is unsure', 'If a required question has no answer, the application is paused as "pending questions" and the worker moves on to the next job. The recruiter answers once in the Pending Q&A tab, the answer is saved for next time, and the application becomes "ready to retry".'],
+          ['It handles short and long applications', 'A short application is the quick form on the portal. A long application is the employer\'s own multi-page form, for example on Workday or Greenhouse, which a separate engine fills in step by step.'],
+          ['It protects the candidate', 'A list of blocked employers is never applied to. Jobs that do not fit are skipped, and unclear ones go to "manual review". Every application has a clear status: queued, in progress, applied, pending questions, failed, skipped, manual review or ready to retry.'],
+          ['It can be watched and scaled', 'Logs and live events stream to the web app, and an optional live view shows the bot\'s browser. Only a limited number of workers run at once. Start requests can also be queued on Google Pub/Sub, so extra worker machines start when there is work and stop when there is none.'],
+        ],
+        outro: 'The web app and the automation talk to each other, and they share one PostgreSQL database. That is why every database change has to be careful: two systems read the same tables.',
+      },
+    ],
+    toolsTitle: 'Key screens',
+    tools: [
+      ['Setup checklist', 'A recruiter always knows what is left: profile created, mailbox connected, job preferences, standard answers, portal accounts.'],
+      ['Pending Q&A', 'One list of questions the automation could not answer, grouped by job, so one answer unblocks many applications.'],
+      ['Assign candidates', 'Pick a recruiter, tick candidates or type how many, review the preview, confirm, and undo within 7 days.'],
+      ['Team dashboard', 'The same widgets as the company dashboard, but only for the Team Leader\'s team.'],
+    ],
+    built: [
+      'The Team Leader role, from the first idea to the last test, in eight steps that were each tested on their own: database migration, Manager tools, sign-in and role routing, team APIs, candidate assignment, adding candidates, the team dashboard and a full regression',
+      'A database change that only adds things: one new role value and one nullable column that links a recruiter to a Team Leader. It is safe to run twice, can be reverted, and the old backend keeps working on the changed database',
+      'Candidate assignment from the Team Leader\'s pool, where the Team Leader decides which candidates and how many, plus moves between two recruiters of the team',
+      'A transfer engine with a full history and a 7 day undo, reused for team moves, with the team rules enforced inside the database transaction',
+      'Role-aware dashboards: the same statistics and recruiter list return team numbers for a Team Leader and company numbers for a Manager or Admin',
+      'The Manager screens for the new role: a Team Leader card, a team column and a dropdown to put a recruiter in a team',
+      'A route map and sidebar for five roles, so a page that belongs to another role simply sends the person back to their own home',
+      'A script that signs in as every role and checks that every Team Leader number matches the database',
+    ],
+    guardrailsTitle: 'How the data stays private',
+    guardrails: [
+      'The server decides what a person may see from their sign-in and the database, never from what the browser asks for. A Team Leader cannot reach another team by changing an id or a filter.',
+      'An empty team shows zeros, never the company. The dashboard now receives its scope explicitly instead of treating an empty list as "everyone".',
+      'A recruiter or candidate outside the team looks like it does not exist (a 404), so nothing can be guessed.',
+      'When candidates are moved, the current owner and the target are checked inside the same database transaction, so a Manager and a Team Leader moving the same candidate cannot clash.',
+      'A Team Leader can undo only their own moves, and only while every receiving recruiter is still in their team.',
+      'A person\'s role and active status are read from the database on every request, not only from the sign-in token.',
+      'Forms are validated and unknown fields are rejected. Invite and reset links work once, expire, and are stored only as hashes.',
+      'Every important action is written to the activity log: user added, team set, candidates moved, candidate created for a recruiter.',
+    ],
+    challenges: [
+      ['Adding a new role without breaking four others', 'The platform was live, so any change to how the existing roles behave was a risk.', 'Every change is additive: a new role value, one nullable column, and no change to the candidates table. The Admin, Manager, Recruiter and Candidate flows keep working as before.'],
+      ['One database, two systems', 'The Python automation reads and writes the same tables, and the schema must not be rewritten automatically.', 'Automatic schema syncing stays off, every migration is safe to repeat, and I checked that the automation never reads the role column, so it is not affected.'],
+      ['"Empty" used to mean "everyone"', 'The old dashboard treated an empty recruiter list as all recruiters, so a new Team Leader with no team would have seen the whole company.', 'The scope is now passed explicitly and an empty team returns zero rows. Every dashboard path that used the old rule was updated, and a test covers the empty team.'],
+      ['Two people moving one candidate', 'A Manager and a Team Leader could move the same candidate at the same moment.', 'Ownership is checked inside the transfer transaction with row locks, not in an earlier check that can go stale.'],
+      ['Unknown roles became recruiters', 'The web app showed the recruiter pages to any role it did not recognise.', 'The new role was added to the route map and the sidebar first, before any new screen was built.'],
+      ['Proving that nothing leaks', 'Access rules are easy to write and easy to get wrong in one corner.', 'A script checks 16 endpoints for each of the five roles plus a request with no sign-in, and compares every Team Leader number with the database: 51 checks.'],
+      ['Shipping it safely', 'The new backend needs the new column, and the old backend must keep running during the release.', 'A fixed release order: back up, migrate, deploy the backend, deploy the web app, smoke test. I rehearsed the migration on a restored copy of the real database, ran it twice, then reverted it and ran it again.'],
+    ],
+    architectureTitle: 'Under the hood',
+    architecture: [
+      ['Web app', 'Next.js 16, React 19, TypeScript and Tailwind CSS 4, with TanStack Query and ApexCharts. One app, with the pages of each role in a route map.'],
+      ['API', 'NestJS 11 with TypeORM and PostgreSQL 16. Role guards on every controller, validated requests, rate limits on the public sign-in routes, and documentation outside production.'],
+      ['Automation', 'A Python FastAPI service with Playwright workers. It reads resumes, keeps the reusable answers, runs the apply workers and streams live events.'],
+      ['Data', 'One PostgreSQL database shared by the API and the automation, with 21 tables and additive migrations.'],
+      ['Sign-in', 'Tokens, hashed passwords, email one-time codes, Google and Microsoft sign-in, and the candidate invite links.'],
+      ['Hosting', 'The web app runs on Vercel. The API and the automation are packaged as Docker images, built with Cloud Build and deployed on Google Cloud, with separate production and staging.'],
+      ['Quality', 'Strict TypeScript, ESLint, 22 unit tests and the role check script, run before every release.'],
+    ],
+    endpointsHead: ['Who', 'Route group'],
+    endpoints: [
+      ['Public', '/auth'],
+      ['Manager', '/manager · /candidate-transfers'],
+      ['Team Leader', '/team'],
+      ['Recruiter', '/candidates · /search-configs'],
+      ['Candidate', '/me'],
+      ['Admin, Manager, Team Leader', '/users/recruiters (scoped by role)'],
+    ],
+    outcome: 'The web app is live on Vercel and Cviance is in active development. The Team Leader role is built and tested: the type checks are clean, 22 unit tests and 51 role checks pass, every admin page answers, and the migration was rehearsed on a copy of the real database. Going live follows a written runbook with a backup first and a simple rollback to the previous version.',
+    learnings: [
+      'Explain the system through the people who use it. Once each role has a clear job, the screens almost design themselves',
+      'Make every change to a live system additive, so the old code keeps working while the new code rolls out',
+      'Let the server decide what a person can see, and test the empty case on purpose',
+      'Check ownership inside the transaction, not before it',
+      'A script that signs in as every role is worth more than a long manual test list',
+    ],
+    credit: 'Cviance is a company product, so the source code is private and this page shows no real data or credentials. The live app needs a sign-in. If you would like to try it, contact me and I will share a demo login.',
+    next: ['Move rate limiting to a shared store such as Redis when several servers run', 'Let the Manager transfer screen move candidates out of a Team Leader\'s pool'],
+    live: 'https://cviancefrontend.vercel.app/signin',
+    liveLabel: 'Open the live app',
+  },
   emberleaf: {
     title: 'EMBERLEAF',
     texture: 'amber',
@@ -438,6 +585,31 @@ export const ProjectCaseStudy = ({ data }) => (
         </section>
       )}
 
+      {data.sections && data.sections.map((sec) => (
+        <section key={sec.title} className="pg-block">
+          <h2>{sec.title}</h2>
+          {sec.intro && <p>{sec.intro}</p>}
+          {sec.rows && (
+            <div className="pg-problems">
+              {sec.rows.map(([name, lines]) => (
+                <article key={name} className="pg-problem">
+                  <h3>{name}</h3>
+                  {lines.map(([label, text]) => <p key={label}><b>{label}.</b> {text}</p>)}
+                </article>
+              ))}
+            </div>
+          )}
+          {sec.steps && (
+            <ol className="pg-steps">
+              {sec.steps.map(([t, d], i) => (
+                <li key={t}><span className="pg-step-n">{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>
+              ))}
+            </ol>
+          )}
+          {sec.outro && <p>{sec.outro}</p>}
+        </section>
+      ))}
+
       {data.tools && (
         <section className="pg-block">
           <h2>{data.toolsTitle}</h2>
@@ -507,9 +679,14 @@ export const ProjectCaseStudy = ({ data }) => (
             <FiExternalLink size={14} /><span>{data.liveLabel || 'Live Demo'}</span>
           </StarButton>
         )}
-        <StarButton as="a" primary={!data.live} href={data.github} target="_blank" rel="noreferrer" onClick={() => soundFx.playPop()}>
-          <FiGithub size={14} /><span>Source Code</span>
-        </StarButton>
+        {data.github && (
+          <StarButton as="a" primary={!data.live} href={data.github} target="_blank" rel="noreferrer" onClick={() => soundFx.playPop()}>
+            <FiGithub size={14} /><span>Source Code</span>
+          </StarButton>
+        )}
+        {!data.live && !data.github && (
+          <StarButton as="a" primary href="/contact" onClick={() => soundFx.playPop()}>Discuss a project</StarButton>
+        )}
         <StarButton as="a" href="/projects" onClick={() => soundFx.playPop()}>See other projects</StarButton>
       </div>
     </div>

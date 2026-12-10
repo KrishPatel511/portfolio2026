@@ -18,6 +18,7 @@ const LOADER_FOR_PAGE = {
   about: 'about',
   contact: 'contact',
   gmdc: 'gmdc',
+  cviance: 'caseStudy',
   reposentry: 'caseStudy',
   waldor: 'caseStudy',
   emberleaf: 'caseStudy',

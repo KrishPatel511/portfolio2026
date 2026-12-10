@@ -33,6 +33,7 @@ const CATEGORIES_COL_2 = [
 
 const COURSES = [
   ['GMDC Mining Dispatch', '/projects/gmdc'],
+  ['Cviance Platform', '/projects/cviance'],
   ['RepoSentry AI Agent', '/projects/reposentry'],
   ['Auralyx Clinic Website', '/projects/auralyx'],
   ['EMBERLEAF Game', '/projects/emberleaf'],

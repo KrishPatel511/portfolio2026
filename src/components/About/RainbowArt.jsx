@@ -656,7 +656,6 @@ export const RainbowArt = ({ isDark }) => {
   const [gearHidden, setGearHidden] = useState(false);
   const hoverTimer = useRef(0);
   const moodTimer = useRef(0);
-  const hasHovered = useRef(false);
   const gearRef = useRef(null);
 
   // Below the desktop width, the art is drawn smaller: tell the CSS how much
@@ -699,14 +698,16 @@ export const RainbowArt = ({ isDark }) => {
     gearRef.current?.focus({ preventScroll: true });
   }, []);
 
+  // The settings gear is hidden until the pointer is on the mascot (or the rainbow). It appears straight away,
+  // stays while the pointer is on the gear or the panel, and tucks away again a moment after the pointer leaves.
   const onArtEnter = () => {
-    if (!interactive || showGear) return;
-    if (hasHovered.current) { setShowGear(true); return; }
-    hoverTimer.current = window.setTimeout(() => { setShowGear(true); hasHovered.current = true; }, 2000);
+    if (!interactive) return;
+    window.clearTimeout(hoverTimer.current);
+    setShowGear(true);
   };
   const onArtLeave = () => {
     window.clearTimeout(hoverTimer.current);
-    if (!editing) hoverTimer.current = window.setTimeout(() => setShowGear(false), 1000);
+    if (!editing) hoverTimer.current = window.setTimeout(() => setShowGear(false), 1200);
   };
 
   const onRandomize = () => {
@@ -730,7 +731,8 @@ export const RainbowArt = ({ isDark }) => {
             <GearButton
               ref={gearRef}
               isEditing={editing}
-              onMouseEnter={() => window.clearTimeout(hoverTimer.current)}
+              onMouseEnter={onArtEnter}
+              onMouseLeave={onArtLeave}
               onClick={() => setEditing((v) => !v)}
               style={{ pointerEvents: gearHidden ? 'none' : 'auto' }}
             />
@@ -751,7 +753,7 @@ export const RainbowArt = ({ isDark }) => {
         </div>
       )}
 
-      <div className="rb-mascot">
+      <div className="rb-mascot" onMouseEnter={onArtEnter} onMouseLeave={onArtLeave}>
         <Mascot isDark={isDark} mood={mood} />
       </div>
     </>

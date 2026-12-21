@@ -593,6 +593,15 @@ html[data-color-mode] .h1w8168s[data-is-over-threshold] {
   }
 }
 
+/* The last stretch before the mobile menu takes over (up to 56rem): six items need to be a little tighter still. */
+@media (min-width: 50.0625rem) and (max-width: 56rem) {
+  .swt4a33 .gooey-nav {
+    --gn-x: 6px !important;
+    --gn-gap: 1px !important;
+    font-size: 12.5px !important;
+  }
+}
+
 /* Theme toggle: sun and moon swap with a rotate and scale */
 .theme-icon { overflow: visible; }
 .theme-icon__sun, .theme-icon__moon {

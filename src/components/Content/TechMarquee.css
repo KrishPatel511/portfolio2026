@@ -1,0 +1,35 @@
+.tm { margin: 0 0 3.5rem; }
+.tm-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.6rem; }
+.tm-kicker { display: block; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-primary); }
+.tm-title { margin: 0.4rem 0 0; font-family: var(--font-display); font-size: clamp(2.1rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; color: var(--color-text); }
+.tm-title em { font-family: var(--font-serif, Georgia, serif); font-style: italic; font-weight: 500; color: var(--color-primary); }
+.tm-lead { max-width: 24rem; margin: 0; font-size: 0.95rem; line-height: 1.6; color: var(--color-text-secondary); }
+
+.tm-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+.tm-track { display: flex; width: max-content; animation: tm-scroll var(--tm-seconds, 50s) linear infinite; }
+.tm-viewport:hover .tm-track, .tm-viewport:focus-within .tm-track { animation-play-state: paused; }
+.tm-set { display: flex; gap: 1rem; margin: 0; padding: 0.4rem 1rem 0.8rem 0; list-style: none; }
+
+.tm-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.65rem;
+  width: 6.7rem; height: 6.1rem; flex: none; border-radius: 18px;
+  background: var(--color-cloud-100); border: 1px solid var(--color-gray-200, #8883);
+  box-shadow: 0 1px 2px rgb(20 30 60 / 0.04);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.tm-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--color-primary) 40%, transparent); box-shadow: 0 12px 24px -14px color-mix(in srgb, var(--color-primary) 60%, transparent); }
+.tm-icon { display: grid; place-items: center; }
+.tm-name { font-size: 0.78rem; font-weight: 600; color: var(--color-text); text-align: center; padding: 0 0.3rem; }
+
+@keyframes tm-scroll { to { transform: translateX(-50%); } }
+
+@media (max-width: 40rem) { .tm-card { width: 5.9rem; height: 5.5rem; } .tm-lead { max-width: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .tm-viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .tm-track { animation: none; }
+  .tm-set--copy { display: none; }
+}

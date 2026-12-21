@@ -66,24 +66,33 @@ export default async function handler(req, res) {
   const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
 
   // Rate limit using stored submissions (works across stateless serverless instances).
-  const since = new Date(Date.now() - RATE_WINDOW_MS).toISOString();
-  const { count } = await supabase
-    .from('contact_messages')
-    .select('id', { count: 'exact', head: true })
-    .eq('ip_hash', ipHash)
-    .gte('created_at', since);
-  if ((count ?? 0) >= RATE_LIMIT) {
-    return json(res, 429, { ok: false, error: 'Too many messages. Please try again in a few minutes.' });
+  // If the database cannot be reached, skip the limit rather than lose the visitor's message.
+  try {
+    const since = new Date(Date.now() - RATE_WINDOW_MS).toISOString();
+    const { count } = await supabase
+      .from('contact_messages')
+      .select('id', { count: 'exact', head: true })
+      .eq('ip_hash', ipHash)
+      .gte('created_at', since);
+    if ((count ?? 0) >= RATE_LIMIT) {
+      return json(res, 429, { ok: false, error: 'Too many messages. Please try again in a few minutes.' });
+    }
+  } catch (err) {
+    console.error('contact: rate-limit lookup failed', err);
   }
 
-  const { data: row, error: dbError } = await supabase
-    .from('contact_messages')
-    .insert({ name, email, message, ip_hash: ipHash, user_agent: userAgent })
-    .select('id')
-    .single();
-  if (dbError) {
-    console.error('contact: db insert failed', dbError);
-    return json(res, 500, { ok: false, error: 'Could not save your message.' });
+  // Save the message. If the database is down, the email below is still sent, so nothing is lost.
+  let row = null;
+  try {
+    const { data, error: dbError } = await supabase
+      .from('contact_messages')
+      .insert({ name, email, message, ip_hash: ipHash, user_agent: userAgent })
+      .select('id')
+      .single();
+    if (dbError) console.error('contact: db insert failed', dbError);
+    else row = data;
+  } catch (err) {
+    console.error('contact: db insert threw', err);
   }
 
   // Notification to the site owner. Reply-To is the visitor so "Reply" just works.
@@ -99,10 +108,12 @@ export default async function handler(req, res) {
       </div>`,
       text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
     });
-    await supabase.from('contact_messages').update({ email_sent: true }).eq('id', row.id);
+    if (row) await supabase.from('contact_messages').update({ email_sent: true }).eq('id', row.id);
   } catch (err) {
-    // Message is already safely stored; don't fail the visitor's submission.
     console.error('contact: notification email failed', err);
+    // Neither the database nor the email worked: tell the visitor honestly instead of pretending it was sent.
+    if (!row) return json(res, 500, { ok: false, error: 'Could not send your message right now. Please email me directly.' });
+    // Otherwise the message is safely stored; don't fail the visitor's submission.
   }
 
   // Optional auto-reply. Needs a Resend-verified sending domain.

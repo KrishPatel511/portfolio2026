@@ -550,8 +550,7 @@
 
 /* Soft Skills */
 .skills-soft-section {
-  border-top: 1px solid var(--color-gray-200);
-  padding-top: 2rem;
+  padding-top: 0.5rem;
 }
 
 .aside-heading {

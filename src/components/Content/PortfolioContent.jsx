@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ExperienceTimeline } from './ExperienceTimeline';
 import {
   FiExternalLink,
@@ -17,7 +17,6 @@ import {
   SiTypescript,
   SiNextdotjs,
   SiTailwindcss,
-  SiDocker,
   SiExpress,
   SiHtml5,
   SiCss,
@@ -39,7 +38,8 @@ import { soundFx } from '../../utils/soundEffects';
 import { StarButton } from '../StarBorder/StarButton';
 import { HeaderSplash } from '../SplashCursor/HeaderSplash';
 import { PageTitle } from '../MaskedHeading/PageTitle';
-import TiltedCard, { TiltedCardLayer } from '../TiltedCard/TiltedCard';
+import { TechMarquee } from './TechMarquee';
+import { ServicesSection } from './ServicesSection';
 import './PortfolioContent.css';
 
 /* ─── DATA ───────────────────────────────────────────────────────────────── */
@@ -190,38 +190,6 @@ const SKILL_CATEGORIES = [
   },
 ];
 
-const SKILL_NOTES = {
-  'React.js': 'My main UI library for production apps, including the GMDC checkpoint system.',
-  'Next.js': 'App Router sites with TypeScript, such as the Auralyx clinic website.',
-  TypeScript: 'Typed code for safer, easier-to-maintain frontends and APIs.',
-  'JavaScript (ES6+)': 'The language behind everything I build, on the client and the server.',
-  'Tailwind CSS': 'Fast, consistent styling for responsive layouts.',
-  HTML5: 'Semantic, accessible markup as the base of every page.',
-  CSS3: 'Custom layouts, animations and theming without heavy frameworks.',
-  GSAP: 'Timeline-based animation and scroll effects.',
-  'Framer Motion': 'Declarative React animations and page transitions.',
-  'Node.js': 'REST services, including integrations with 5 national government systems.',
-  'Express.js': 'Lightweight APIs with middleware, validation and auth.',
-  NestJS: 'Structured, modular backends for larger services.',
-  'REST API Design': 'Clean, versioned endpoints with sub-second responses.',
-  'JWT & RBAC': 'Token authentication and role-based access control.',
-  PostgreSQL: 'Relational data modelling, queries and indexing.',
-  MySQL: 'Transactional data for client and internal systems.',
-  MongoDB: 'Flexible document storage for fast-moving schemas.',
-  'Prisma ORM': 'Type-safe database access and migrations.',
-  'PL/SQL': 'Stored procedures and reporting logic in Oracle.',
-  AWS: 'Deploying and maintaining production infrastructure.',
-  Vercel: 'Preview and production deploys for frontend apps.',
-  'Git / GitHub': 'Branching, reviews and collaborative workflows.',
-  'CI/CD': 'Automated builds and CI-based releases.',
-  Postman: 'Designing, testing and documenting APIs.',
-  'Gemini API': 'Powers the agent in my AI GitHub Coding Agent.',
-  'GitHub API': 'Reading repos, committing fixes and opening pull requests.',
-  OAuth: 'Secure third-party sign-in and delegated access.',
-  'Third-Party APIs': 'Integrating external services into client workflows.',
-  'Headless CMS': 'Headless WordPress (WPAPI) feeding Next.js frontends.',
-};
-
 const EXPERIENCE = [
   {
     id: 'exp-amnex',
@@ -304,10 +272,10 @@ const PAGE_HEADERS = {
     sub: 'Government and enterprise software I have designed, built and shipped.',
   },
   skills: {
-    kicker: 'Skills',
+    kicker: 'Skills and Services',
     texture: 'violet',
-    title: 'The tools I build with.',
-    sub: 'A full stack toolkit, from React interfaces to Node.js services, databases and AWS.',
+    title: 'Skills, tools and ways I can help.',
+    sub: 'A full stack toolkit, from React interfaces to Node.js services, databases and AWS, and the kinds of projects I can build with it.',
   },
   experience: {
     kicker: 'Experience',
@@ -317,10 +285,13 @@ const PAGE_HEADERS = {
   },
 };
 
+/* Technologies shown in the sliding Tech Stack row (the ones that have a logo). */
+const NOT_IN_SLIDER = ['REST API Design', 'JWT & RBAC', 'PL/SQL', 'CI/CD', 'GitHub API', 'OAuth', 'Third-Party APIs', 'Headless CMS'];
+const TECH_STACK = SKILL_CATEGORIES.flatMap((c) => c.skills).filter((skill) => !NOT_IN_SLIDER.includes(skill.name));
+
 /* ─── COMPONENT ──────────────────────────────────────────────────────────── */
 
 export const PortfolioContent = ({ page = 'projects' }) => {
-  const [activeSkillCategory, setActiveSkillCategory] = useState('Frontend');
 
   return (
     <div className="portfolio-content-wrapper">
@@ -392,81 +363,12 @@ export const PortfolioContent = ({ page = 'projects' }) => {
           </section>
         )}
 
+        {/* ── Tech Stack slider (Skills page) ─────────────── */}
+        {page === 'skills' && <TechMarquee items={TECH_STACK} />}
+
         {/* ── Skills ───────────────────────────────────── */}
         {page === 'skills' && (
           <section className="pc-section" aria-labelledby="skills-heading" id="skills">
-            <header className="section-kicker-header">
-              <span className="section-kicker">TECHNICAL SKILLS</span>
-            </header>
-
-            <div className="skills-category-tabs">
-              {SKILL_CATEGORIES.map((cat) => (
-                <button
-                  key={cat.label}
-                  className={`skill-cat-tab ${activeSkillCategory === cat.label ? 'active' : ''}`}
-                  onClick={() => {
-                    soundFx.playPop();
-                    setActiveSkillCategory(cat.label);
-                  }}
-                  style={{ '--cat-color': cat.color }}
-                >
-                  {cat.label}
-                </button>
-              ))}
-            </div>
-
-            {SKILL_CATEGORIES.filter((c) => c.label === activeSkillCategory).map((cat) => (
-              <div key={cat.label} className="skills-grid">
-                {cat.skills.map(({ name, Icon, color }, i) => (
-                  <TiltedCard
-                    key={`${cat.label}-${name}`}
-                    className="skill-tilt"
-                    containerWidth="100%"
-                    containerHeight="190px"
-                    imageWidth="100%"
-                    imageHeight="170px"
-                    radius={16}
-                    rotateAmplitude={16}
-                    scaleOnHover={1.08}
-                    glare={0.45}
-                    shadow={0.35}
-                    introDelay={i * 60}
-                    showTooltip={false}
-                    captionText={name}
-                    altText={name}
-                    onFlip={() => soundFx.playPop()}
-                    backContent={
-                      <div
-                        className="skill-tilt__back"
-                        style={{ '--cat-color': cat.color }}
-                      >
-                        <span className="skill-tilt__cat">{cat.label}</span>
-                        <h4 className="skill-tilt__title">{name}</h4>
-                        <p className="skill-tilt__note">{SKILL_NOTES[name] || 'Used across production projects.'}</p>
-                      </div>
-                    }
-                  >
-                    <div
-                      className="skill-tilt__front"
-                      style={{ '--cat-color': cat.color, '--skill-color': color }}
-                    >
-                      <TiltedCardLayer depth={-10}>
-                        <span className="skill-tilt__orb" />
-                      </TiltedCardLayer>
-                      <TiltedCardLayer depth={34}>
-                        <div className="skill-tilt__icon" style={{ color }}>
-                          <Icon size={44} aria-hidden="true" />
-                        </div>
-                      </TiltedCardLayer>
-                      <TiltedCardLayer depth={20}>
-                        <span className="skill-tilt__name">{name}</span>
-                      </TiltedCardLayer>
-                    </div>
-                  </TiltedCard>
-                ))}
-              </div>
-            ))}
-
             <div className="skills-soft-section">
               <h2 className="aside-heading">SOFT SKILLS</h2>
               <div className="soft-skills-grid">
@@ -484,6 +386,9 @@ export const PortfolioContent = ({ page = 'projects' }) => {
             </div>
           </section>
         )}
+
+        {/* ── Services (Skills page) ──────────────────────── */}
+        {page === 'skills' && <ServicesSection />}
 
         {/* ── Experience ───────────────────────────────── */}
         {page === 'experience' && (

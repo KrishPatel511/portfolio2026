@@ -42,6 +42,7 @@ const COURSES = [
 
 const GENERAL = [
   ['About Me', '/'],
+  ['Skills and Services', '/skills'],
   ['Experience & Education', '/experience'],
   ['About This Blog', '/blog/how-i-built-my-portfolio'],
   ['Contact', '/contact'],

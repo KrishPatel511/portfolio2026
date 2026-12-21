@@ -1,0 +1,81 @@
+/* Services section at the bottom of the Skills page. It uses the site's design tokens. */
+
+.sv-heading {
+  margin: 0 0 1.1rem; font-family: var(--font-display); font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  font-weight: 800; letter-spacing: -0.01em; color: var(--color-text);
+}
+.sv-block { margin-top: 3.5rem; }
+
+/* ── service cards ─────────────────────────────────────────────────────── */
+.sv-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sv-card {
+  position: relative; display: flex; flex-direction: column; padding: 1.4rem 1.4rem 1.2rem; border-radius: 20px;
+  background: var(--color-cloud-100); border: 1px solid var(--color-gray-200, #8883);
+  box-shadow: 0 1px 2px rgb(20 30 60 / .04);
+  transition: transform 0.25s cubic-bezier(0.17, 0.67, 0.2, 1), box-shadow 0.25s, border-color 0.25s;
+}
+.sv-card:hover {
+  transform: translateY(-4px); border-color: color-mix(in srgb, var(--color-primary) 45%, transparent);
+  box-shadow: 0 18px 34px -18px color-mix(in srgb, var(--color-primary) 55%, transparent);
+}
+.sv-card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1.1rem; }
+.sv-icon {
+  display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 14px;
+  color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 14%, transparent);
+}
+.sv-num { font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-text-muted); }
+.sv-card h3 { margin: 0 0 0.5rem; font-size: 1.12rem; font-weight: 700; color: var(--color-text); }
+.sv-card p { margin: 0 0 1.1rem; font-size: 0.95rem; line-height: 1.65; color: var(--color-text-secondary); flex: 1; }
+.sv-link {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.9rem; font-weight: 700;
+  color: var(--color-primary); text-decoration: none; padding: 0.25rem 0; min-height: 44px; box-sizing: border-box;
+}
+.sv-link svg { transition: transform 0.2s; }
+.sv-link:hover svg { transform: translate(2px, -2px); }
+.sv-link:focus-visible { outline: 3px solid var(--color-action); outline-offset: 3px; border-radius: 6px; }
+
+/* ── how I work ────────────────────────────────────────────────────────── */
+.sv-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: step; }
+.sv-steps li { display: flex; flex-direction: column; gap: 0.7rem; padding: 1.2rem; border-radius: 18px; background: var(--color-cloud-100); border: 1px solid var(--color-gray-200, #8883); }
+.sv-step-n {
+  display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%;
+  font-weight: 800; font-size: 0.95rem; color: #fff; background: var(--color-primary);
+}
+.sv-steps h3 { margin: 0 0 0.3rem; font-size: 1.02rem; color: var(--color-text); }
+.sv-steps p { margin: 0; font-size: 0.92rem; line-height: 1.6; color: var(--color-text-secondary); }
+
+/* ── stack chips ───────────────────────────────────────────────────────── */
+.sv-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.sv-chips li {
+  padding: 0.5rem 0.95rem; border-radius: 999px; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 600;
+  color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+
+/* ── closing call to action ────────────────────────────────────────────── */
+.sv-cta {
+  margin-top: 3.5rem; padding: clamp(1.6rem, 4vw, 2.6rem); border-radius: 24px; text-align: center;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 16%, var(--color-cloud-100)), var(--color-cloud-100));
+  border: 1px solid color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+.sv-cta h2 { margin: 0 0 0.5rem; font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; color: var(--color-text); }
+.sv-cta p { margin: 0 auto; max-width: 34rem; color: var(--color-text-secondary); line-height: 1.6; }
+.sv-cta .pg-actions { justify-content: center; }
+
+@media (max-width: 62rem) {
+  .sv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sv-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 40rem) {
+  .sv-grid, .sv-steps { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-card, .sv-link svg { transition: none; }
+  .sv-card:hover { transform: none; }
+}
+
+/* heading in the same style as the Tech Stack heading above */
+.sv { margin-top: 4.5rem; }
+.sv-kicker { display: block; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-primary); }
+.sv-title { margin: 0.4rem 0 0.6rem; font-family: var(--font-display); font-size: clamp(2.1rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; color: var(--color-text); }
+.sv-title em { font-family: var(--font-serif, Georgia, serif); font-style: italic; font-weight: 500; color: var(--color-primary); }
+.sv-lead { max-width: 38rem; margin: 0 0 1.6rem; color: var(--color-text-secondary); line-height: 1.65; }

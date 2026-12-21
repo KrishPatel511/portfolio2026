@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useInView, animate, useMotionValue, useTransform } from 'framer-motion';
+import { FiArrowUpRight, FiDownload } from 'react-icons/fi';
 import { useTheme } from '../../context/ThemeContext';
 import { soundFx } from '../../utils/soundEffects';
+import { RESUME_URL, RESUME_FILENAME } from '../../utils/pages';
 import { kick, hihat, snare, cowbell } from '../../utils/drumSounds';
 import { useSound } from '../../hooks/useSound';
 import { CLOUD_BACK, CLOUD_MID, CLOUD_FRONT_WIDE } from '../Hero/cloudPaths';
@@ -885,6 +887,16 @@ export const AboutPage = () => {
               <span className="ab-open-label">Open to work</span>
               <span className="ab-open-cta">Let&apos;s talk &rarr;</span>
             </a>
+            <div className="ab-cta-row">
+              <a className="ab-cta ab-cta--primary" href="/projects" onClick={() => soundFx.playPop()}>
+                <span>View My Work</span>
+                <FiArrowUpRight size={16} aria-hidden="true" />
+              </a>
+              <a className="ab-cta ab-cta--ghost" href={RESUME_URL} download={RESUME_FILENAME} onClick={() => soundFx.playPop()}>
+                <FiDownload size={15} aria-hidden="true" />
+                <span>Resume</span>
+              </a>
+            </div>
           </motion.div>
         </div>
       </section>

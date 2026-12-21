@@ -11,6 +11,7 @@ export const NAV_LINKS = [
   { page: 'contact', label: 'Contact', href: '/contact' },
 ];
 
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/krishpatel511';
 export const RESUME_URL = '/cv/Krish_Patel.pdf';
 export const RESUME_FILENAME = 'Krish_Patel_Resume.pdf';
 

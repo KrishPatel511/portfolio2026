@@ -9,7 +9,7 @@ export const POSTS = [
     title: 'How I Built My Portfolio',
     subtitle: '2026 “Hand-Built” Edition',
     description:
-      'How this portfolio is built: a hand-written React and Vite stack, a tiny router, pre-rendered pages, a WebGL cursor, a serverless contact form, and the real numbers from making it fast and accessible.',
+      'How this portfolio is built: React and Vite, a tiny router, pre-rendered pages, a WebGL cursor, a serverless contact form and real performance numbers.',
     date: '2026-10-26',
     updated: '2026-10-26',
     readTime: '14 min read',

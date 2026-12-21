@@ -81,7 +81,7 @@ export const ROUTES = {
   '/projects': {
     title: 'Projects | Krish Patel, Full Stack Developer',
     description:
-      'Projects by Krish Patel: a government truck dispatch system for GMDC Mining, the Cviance recruitment platform, RepoSentry (an AI GitHub coding agent), the Auralyx clinic website, EMBERLEAF (a browser platformer game) and this interactive portfolio.',
+      'Projects by Krish Patel: GMDC mining dispatch, Cviance recruitment platform, RepoSentry AI agent, Auralyx clinic site and EMBERLEAF game.',
     priority: 0.9,
     schema: [crumbs([['Home', '/'], ['Projects', '/projects']])],
   },
@@ -98,7 +98,7 @@ export const ROUTES = {
   '/projects/cviance': {
     title: 'Cviance Recruitment Platform Case Study | Krish Patel',
     description:
-      'Cviance case study: a recruitment platform with five kinds of users and an automation service that applies to jobs. Krish Patel explains each role, the automation and the Team Leader role he built.',
+      'Case study of Cviance, a recruitment platform with five user roles and job application automation. Krish Patel built its Team Leader role.',
     priority: 0.8,
     schema: [
       work('Cviance Recruitment Platform', '/projects/cviance', 'A five-role recruitment operations platform built with NestJS, Next.js, PostgreSQL and a Python automation service, including a Team Leader role with server-enforced scope.'),
@@ -108,7 +108,7 @@ export const ROUTES = {
   '/projects/reposentry': {
     title: 'RepoSentry AI Coding Agent Case Study | Krish Patel',
     description:
-      'RepoSentry is a full-stack AI agent that reads GitHub repositories, reviews code and opens pull requests. Built with React, TypeScript, Node.js, PostgreSQL and the Gemini API.',
+      'RepoSentry is a full-stack AI agent that reads GitHub repositories, reviews code and opens pull requests. Built with React, Node.js and Gemini.',
     priority: 0.8,
     schema: [
       work('RepoSentry AI Coding Agent', '/projects/reposentry', 'A full-stack AI agent that explores GitHub repositories, fixes bugs and opens pull requests.'),
@@ -118,7 +118,7 @@ export const ROUTES = {
   '/projects/auralyx': {
     title: 'Auralyx Clinic Website Case Study | Krish Patel',
     description:
-      'A luxury skin, hair and longevity clinic website for Ahmedabad, built with Next.js 16 and TypeScript: 22 routes, a 19-product shop, a before-and-after slider, a blog, validated forms and structured data.',
+      'Auralyx is a luxury clinic website built with Next.js 16 and TypeScript: 22 routes, a shop, a before-and-after slider, a blog and structured data.',
     priority: 0.8,
     schema: [
       work('Auralyx Clinic Website', '/projects/auralyx', 'A 22-route Next.js clinic website with a shop, a before-and-after slider, a blog, validated forms and structured data.'),
@@ -148,16 +148,38 @@ export const ROUTES = {
   '/experience': {
     title: 'Experience and Education | Krish Patel',
     description:
-      'Work experience of Krish Patel at AMNEX Infotechnologies, BeyonData Solutions and Sufalam Technology, plus his MCA, BCA and certifications including Oracle Cloud.',
+      'Work experience of Krish Patel at AMNEX Infotechnologies, BeyonData Solutions and Sufalam Technology, plus MCA, BCA and Oracle Cloud certification.',
     priority: 0.7,
     schema: [crumbs([['Home', '/'], ['Experience', '/experience']])],
   },
   '/skills': {
-    title: 'Skills and Tech Stack | Krish Patel',
+    title: 'Skills and Services | Krish Patel',
     description:
-      'The tech stack of Krish Patel: React, Next.js, TypeScript, Node.js, Express, PostgreSQL, Prisma, AWS and AI integrations.',
-    priority: 0.6,
-    schema: [crumbs([['Home', '/'], ['Skills', '/skills']])],
+      'Tech stack and services of Krish Patel: React, Next.js, Node.js, PostgreSQL, government API integrations, hardware automation and AI agents.',
+    priority: 0.7,
+    schema: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'Full stack development services',
+        serviceType: 'Software development',
+        provider: { '@id': PERSON_ID },
+        url: SITE_URL + '/skills',
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Services by Krish Patel',
+          itemListElement: [
+            'Full-stack web applications',
+            'Website development',
+            'Government and API integrations',
+            'Hardware and automation systems',
+            'AI agents and workflow automation',
+            'Deployment and support',
+          ].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
+        },
+      },
+      crumbs([['Home', '/'], ['Skills and Services', '/skills']]),
+    ],
   },
   '/contact': {
     title: 'Contact and Resume | Krish Patel',

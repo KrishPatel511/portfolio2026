@@ -4,6 +4,7 @@ import { SoundProvider } from './context/SoundContext';
 import { Header } from './components/Header/Header';
 import { NotFoundPage } from './components/Pages/NotFoundPage';
 import { Footer } from './components/Footer/Footer';
+import { FloatingLinkedIn } from './components/FloatingLinkedIn/FloatingLinkedIn';
 import { AboutPage, BlogPage, BlogPostPage, ContactPage, GmdcCaseStudy, CaseStudyRoute, PortfolioContent } from '#pages';
 import { getPage, isCaseStudyPage } from './utils/pages';
 import { splitLocation, useLocationKey } from './utils/router';
@@ -47,6 +48,7 @@ function App() {
           {page === 'notfound' && <NotFoundPage />}
 
           <Footer />
+          <FloatingLinkedIn />
         </div>
       </SoundProvider>
     </ThemeProvider>

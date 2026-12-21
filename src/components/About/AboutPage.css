@@ -523,6 +523,58 @@ html[data-over-hero="true"] body:has(.ab-page) .h1w8168s[data-is-over-threshold=
 @keyframes ab-open-pulse { from { transform: scale(1); opacity: .7; } to { transform: scale(2.8); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ab-open-dot::after { animation: none; } .ab-open { transition: none; } }
 
+/* The "open to work" chip sits on its own line; the two buttons are on the line below, left-aligned with it */
+.ab-open { min-height: 46px; box-sizing: border-box; }
+.ab-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-top: 1rem; }
+.ab-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 46px; box-sizing: border-box; padding: 0 1.3rem; border-radius: 999px; text-decoration: none;
+  font-size: .95rem; font-weight: 700; line-height: 1; white-space: nowrap;
+  transition: transform .2s cubic-bezier(.17,.67,.2,1), box-shadow .2s, background-color .2s, border-color .2s;
+}
+.ab-cta:hover { transform: translateY(-2px); }
+.ab-cta:active { transform: translateY(0) scale(.97); }
+.ab-cta:focus-visible { outline: 3px solid var(--color-action); outline-offset: 3px; }
+
+/* Main button: calm and solid. Dark on the light sky, light on the dark night sky, no glare */
+.ab-cta--primary {
+  color: #fff; background: hsl(236deg 32% 17%); border: 1px solid hsl(236deg 32% 17%);
+  box-shadow: 0 8px 18px -10px hsl(236deg 40% 10% / .55);
+}
+.ab-cta--primary:hover { background: hsl(236deg 34% 24%); box-shadow: 0 12px 22px -10px hsl(236deg 40% 10% / .6); }
+.ab-cta--primary svg { transition: transform .2s; }
+.ab-cta--primary:hover svg { transform: translate(2px, -2px); }
+[data-color-mode="dark"] .ab-cta--primary {
+  color: hsl(236deg 32% 14%); background: hsl(232deg 40% 94%); border-color: hsl(232deg 40% 94%);
+  box-shadow: 0 8px 18px -12px hsl(0deg 0% 0% / .7);
+}
+[data-color-mode="dark"] .ab-cta--primary:hover { background: #fff; border-color: #fff; }
+
+/* Quiet button: a clear outline */
+.ab-cta--ghost {
+  color: hsl(222deg 30% 14%); font-weight: 600;
+  background: hsl(0deg 0% 100% / .55); border: 1.5px solid hsl(243deg 60% 45% / .35);
+  backdrop-filter: blur(6px);
+}
+.ab-cta--ghost:hover { background: hsl(0deg 0% 100% / .85); border-color: hsl(243deg 60% 45% / .7); }
+
+/* Dark mode: glass pills instead of grey ones */
+[data-color-mode="dark"] .ab-open {
+  color: #f4f4f8; background: hsl(0deg 0% 100% / .08); border-color: hsl(0deg 0% 100% / .2);
+  box-shadow: 0 8px 22px -10px hsl(0deg 0% 0% / .6); backdrop-filter: blur(8px);
+}
+[data-color-mode="dark"] .ab-open-cta { color: #a5b4fc; }
+[data-color-mode="dark"] .ab-cta--ghost {
+  color: #f4f4f8; background: hsl(0deg 0% 100% / .06); border-color: hsl(0deg 0% 100% / .38);
+}
+[data-color-mode="dark"] .ab-cta--ghost:hover { background: hsl(0deg 0% 100% / .14); border-color: hsl(0deg 0% 100% / .65); }
+
+@media (max-width: 36rem) {
+  .ab-cta-row { gap: .55rem; }
+  .ab-cta { padding: 0 1.05rem; font-size: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .ab-cta { transition: none; } .ab-cta:hover { transform: none; } }
+
 /* Phones: bigger tap areas for the little controls, and the "courses" text gets its full width back */
 @media (max-width: 52rem) {
   .ab-slider-dots button { position: relative; }

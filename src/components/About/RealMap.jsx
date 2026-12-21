@@ -65,10 +65,11 @@ const getVisitorLocation = async () => {
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
-    const res = await fetch('https://ipwho.is/', { signal: controller.signal });
+    // Our own endpoint (api/geo.js): the location comes from Vercel, with no third-party site involved.
+    const res = await fetch('/api/geo', { signal: controller.signal });
     clearTimeout(timer);
     const data = await res.json();
-    if (data && data.success && typeof data.longitude === 'number') {
+    if (data && data.ok && typeof data.longitude === 'number') {
       const loc = [data.longitude, data.latitude];
       try { sessionStorage.setItem('visitor-location', JSON.stringify(loc)); } catch { /* ignore */ }
       return loc;
